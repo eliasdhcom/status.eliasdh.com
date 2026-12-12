@@ -11,12 +11,13 @@ import { ThemeService } from './services/theme.service';
 import { LanguageService } from './services/language.service';
 import { SeoService } from './seo/seo.service';
 import { CookieConsentComponent } from './shared/cookie-consent/cookie-consent.component';
+import { IcarusComponent } from './shared/icarus/icarus.component';
 
 @Component({
     selector: 'app-root',
     standalone: true,
-    imports: [RouterModule, CookieConsentComponent],
-    template: `<router-outlet></router-outlet><app-cookie-consent></app-cookie-consent>`
+    imports: [RouterModule, CookieConsentComponent, IcarusComponent],
+    template: `<router-outlet></router-outlet><app-cookie-consent></app-cookie-consent><app-icarus></app-icarus>`
 })
 
 export class AppComponent {
