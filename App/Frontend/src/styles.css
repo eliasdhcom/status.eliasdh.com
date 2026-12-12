@@ -710,9 +710,6 @@ eliasdh-consent {
     --cc-border-strong: rgba(128, 128, 128, 0.4);
     --cc-accent: #4f94f0;
     --cc-on-accent: #ffffff;
-    --cc-radius: 16px;
-    --cc-button-radius: 999px;
-    --cc-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
 }
 
 [data-theme='dark'] eliasdh-consent {
@@ -722,7 +719,6 @@ eliasdh-consent {
     --cc-muted: #a3adb8;
     --cc-link-color: #86b6ff;
     --cc-accent: #0f54ae;
-    --cc-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
 }
 
 icarus-chat {
