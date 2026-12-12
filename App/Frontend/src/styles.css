@@ -105,18 +105,40 @@ label[for],
     cursor: url('assets/svg/cursor-pointer.svg'), pointer;
 }
 
+label:has(input[type="radio"]),
+label:has(input[type="checkbox"]),
+label:has(input[type="file"]),
+input[type="radio"],
+input[type="checkbox"],
+input[type="file"],
+input[type="range"],
+input[type="color"],
+input[type="button"],
+input[type="submit"],
+select option,
+select optgroup {
+    cursor: url('assets/svg/cursor-pointer.svg'), pointer;
+}
+
 a *,
 button *,
 summary *,
+label[for] *,
+label:has(input[type="radio"]) *,
+label:has(input[type="checkbox"]) *,
+label:has(input[type="file"]) *,
 [role="button"] * {
     cursor: inherit;
 }
 
-button:disabled {
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
     cursor: url('assets/svg/cursor-default.svg'), not-allowed;
 }
 
-input:not([type="checkbox"]):not([type="radio"]),
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="button"]):not([type="submit"]),
 textarea {
     cursor: url('assets/svg/cursor-text.svg'), text;
 }
@@ -165,6 +187,15 @@ textarea {
     src: url(assets/fonts/roboto-latin-900.woff2) format('woff2');
 }
 
+@font-face {
+    font-family: 'Roboto Fallback';
+    src: local('Arial');
+    ascent-override: 92.49%;
+    descent-override: 24.34%;
+    line-gap-override: 0%;
+    size-adjust: 100.3%;
+}
+
 *,
 *::before,
 *::after {
@@ -173,7 +204,7 @@ textarea {
 
 .global-body,
 .global-html {
-    font-family: 'Roboto', system-ui, Arial, sans-serif;
+    font-family: 'Roboto', 'Roboto Fallback', system-ui, Arial, sans-serif;
     color: var(--text);
     background-color: var(--background);
     margin: 0;
@@ -183,6 +214,11 @@ textarea {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+}
+
+body.global-body {
+    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 .global-html {

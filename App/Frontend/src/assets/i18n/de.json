@@ -115,7 +115,16 @@
       "PUSH": "Push-Meldungen",
       "NEW_ORDER": "Neue Bestellung",
       "YOUR_APP": "Ihre App",
-      "DATABASE": "Datenbank"
+      "DATABASE": "Datenbank",
+      "ASSISTANT": "KI-Assistent",
+      "MCP_QUESTION": "Welche Rechnungen sind offen?",
+      "MCP_ANSWER": "3 offene Rechnungen, 1.240 €",
+      "YOUR_SOFTWARE": "Ihre Software",
+      "READ_ONLY": "Nur lesen",
+      "SCAN_ME": "Scan mich",
+      "DESTINATION": "Ziel",
+      "SCANS": "Scans",
+      "THIS_WEEK": "diese Woche"
     },
     "WEB": {
       "NAME": "Websites",
@@ -128,6 +137,10 @@
     "DOMAINS": {
       "NAME": "Domainnamen",
       "SHORT": "Registrierung und DNS-Verwaltung"
+    },
+    "QR": {
+      "NAME": "QR-Codes",
+      "SHORT": "Dynamisch und im eigenen Stil"
     },
     "WEBAPPS": {
       "NAME": "Webanwendungen",
@@ -144,6 +157,10 @@
     "API": {
       "NAME": "APIs und Schnittstellen",
       "SHORT": "Systeme, die miteinander sprechen"
+    },
+    "MCP": {
+      "NAME": "MCP-Integrationen",
+      "SHORT": "Ihre Software im KI-Assistenten"
     }
   },
   "SEO": {

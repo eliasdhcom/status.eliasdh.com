@@ -6,7 +6,7 @@
 
 import { Language, mainSiteUrl } from '../../seo/site.config';
 
-export type ServiceSlug = 'web' | 'mail' | 'domains' | 'webapps' | 'pwa' | 'mobile' | 'api';
+export type ServiceSlug = 'web' | 'mail' | 'domains' | 'webapps' | 'pwa' | 'mobile' | 'api' | 'mcp' | 'qr';
 export type ServiceGroup = 'presence' | 'build';
 
 export interface ServiceDef {
@@ -36,6 +36,12 @@ export const SERVICES: ServiceDef[] = [
         icon: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M2 12h20', 'M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z']
     },
     {
+        slug: 'qr',
+        key: 'QR',
+        group: 'presence',
+        icon: ['M4 3h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z', 'M16 3h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z', 'M4 15h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z', 'M21 16h-3a2 2 0 0 0-2 2v3', 'M21 21v.01', 'M12 7v3a2 2 0 0 1-2 2H7', 'M3 12h.01', 'M12 3h.01', 'M12 16v.01', 'M16 12h1', 'M21 12v.01', 'M12 21v-1']
+    },
+    {
         slug: 'webapps',
         key: 'WEBAPPS',
         group: 'build',
@@ -58,6 +64,12 @@ export const SERVICES: ServiceDef[] = [
         key: 'API',
         group: 'build',
         icon: ['m8 6-6 6 6 6', 'm16 6 6 6-6 6', 'm14 4-4 16']
+    },
+    {
+        slug: 'mcp',
+        key: 'MCP',
+        group: 'build',
+        icon: ['M12 8V4H8', 'M6 8h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z', 'M2 14h2', 'M20 14h2', 'M15 13v2', 'M9 13v2']
     }
 ];
 

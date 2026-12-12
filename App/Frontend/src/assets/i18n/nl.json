@@ -115,7 +115,16 @@
       "PUSH": "Pushmeldingen",
       "NEW_ORDER": "Nieuwe order",
       "YOUR_APP": "Jouw app",
-      "DATABASE": "Database"
+      "DATABASE": "Database",
+      "ASSISTANT": "AI-assistent",
+      "MCP_QUESTION": "Welke facturen staan nog open?",
+      "MCP_ANSWER": "3 open facturen, samen € 1.240",
+      "YOUR_SOFTWARE": "Jouw software",
+      "READ_ONLY": "Alleen lezen",
+      "SCAN_ME": "Scan mij",
+      "DESTINATION": "Bestemming",
+      "SCANS": "Scans",
+      "THIS_WEEK": "deze week"
     },
     "WEB": {
       "NAME": "Websites",
@@ -128,6 +137,10 @@
     "DOMAINS": {
       "NAME": "Domeinnamen",
       "SHORT": "Registratie en DNS-beheer"
+    },
+    "QR": {
+      "NAME": "QR-codes",
+      "SHORT": "Dynamisch en in je eigen stijl"
     },
     "WEBAPPS": {
       "NAME": "Webapplicaties",
@@ -144,6 +157,10 @@
     "API": {
       "NAME": "API's en koppelingen",
       "SHORT": "Systemen die met elkaar praten"
+    },
+    "MCP": {
+      "NAME": "MCP-integraties",
+      "SHORT": "Je software in je AI-assistent"
     }
   },
   "SEO": {

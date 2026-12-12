@@ -115,7 +115,16 @@
       "PUSH": "Notifications",
       "NEW_ORDER": "Commande reçue",
       "YOUR_APP": "Votre app",
-      "DATABASE": "Base de données"
+      "DATABASE": "Base de données",
+      "ASSISTANT": "Assistant IA",
+      "MCP_QUESTION": "Quelles factures sont impayées ?",
+      "MCP_ANSWER": "3 factures impayées, 1 240 €",
+      "YOUR_SOFTWARE": "Votre logiciel",
+      "READ_ONLY": "Lecture seule",
+      "SCAN_ME": "Scannez-moi",
+      "DESTINATION": "Destination",
+      "SCANS": "Scans",
+      "THIS_WEEK": "cette semaine"
     },
     "WEB": {
       "NAME": "Sites web",
@@ -128,6 +137,10 @@
     "DOMAINS": {
       "NAME": "Noms de domaine",
       "SHORT": "Enregistrement et gestion DNS"
+    },
+    "QR": {
+      "NAME": "QR codes",
+      "SHORT": "Dynamiques et à votre image"
     },
     "WEBAPPS": {
       "NAME": "Applications web",
@@ -144,6 +157,10 @@
     "API": {
       "NAME": "API et intégrations",
       "SHORT": "Des systèmes qui communiquent"
+    },
+    "MCP": {
+      "NAME": "Intégrations MCP",
+      "SHORT": "Votre logiciel dans votre assistant IA"
     }
   },
   "SEO": {

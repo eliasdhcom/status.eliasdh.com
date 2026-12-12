@@ -115,7 +115,16 @@
       "PUSH": "Push messages",
       "NEW_ORDER": "New order",
       "YOUR_APP": "Your app",
-      "DATABASE": "Database"
+      "DATABASE": "Database",
+      "ASSISTANT": "AI assistant",
+      "MCP_QUESTION": "Which invoices are still open?",
+      "MCP_ANSWER": "3 open invoices, € 1,240 total",
+      "YOUR_SOFTWARE": "Your software",
+      "READ_ONLY": "Read-only",
+      "SCAN_ME": "Scan me",
+      "DESTINATION": "Destination",
+      "SCANS": "Scans",
+      "THIS_WEEK": "this week"
     },
     "WEB": {
       "NAME": "Websites",
@@ -128,6 +137,10 @@
     "DOMAINS": {
       "NAME": "Domain names",
       "SHORT": "Registration and DNS management"
+    },
+    "QR": {
+      "NAME": "QR codes",
+      "SHORT": "Dynamic and in your own style"
     },
     "WEBAPPS": {
       "NAME": "Web applications",
@@ -144,6 +157,10 @@
     "API": {
       "NAME": "APIs and integrations",
       "SHORT": "Systems that talk to each other"
+    },
+    "MCP": {
+      "NAME": "MCP integrations",
+      "SHORT": "Your software in your AI assistant"
     }
   },
   "SEO": {

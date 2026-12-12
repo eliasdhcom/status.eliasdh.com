@@ -115,7 +115,16 @@
       "PUSH": "Notificaciones",
       "NEW_ORDER": "Nuevo pedido",
       "YOUR_APP": "Tu app",
-      "DATABASE": "Base de datos"
+      "DATABASE": "Base de datos",
+      "ASSISTANT": "Asistente IA",
+      "MCP_QUESTION": "¿Qué facturas están pendientes?",
+      "MCP_ANSWER": "3 facturas pendientes, 1.240 €",
+      "YOUR_SOFTWARE": "Tu software",
+      "READ_ONLY": "Solo lectura",
+      "SCAN_ME": "Escanéame",
+      "DESTINATION": "Destino",
+      "SCANS": "Escaneos",
+      "THIS_WEEK": "esta semana"
     },
     "WEB": {
       "NAME": "Sitios web",
@@ -128,6 +137,10 @@
     "DOMAINS": {
       "NAME": "Dominios",
       "SHORT": "Registro y gestión de DNS"
+    },
+    "QR": {
+      "NAME": "Códigos QR",
+      "SHORT": "Dinámicos y con tu estilo"
     },
     "WEBAPPS": {
       "NAME": "Aplicaciones web",
@@ -144,6 +157,10 @@
     "API": {
       "NAME": "APIs e integraciones",
       "SHORT": "Sistemas que se entienden"
+    },
+    "MCP": {
+      "NAME": "Integraciones MCP",
+      "SHORT": "Tu software en tu asistente de IA"
     }
   },
   "SEO": {

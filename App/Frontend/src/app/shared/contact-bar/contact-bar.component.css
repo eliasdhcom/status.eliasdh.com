@@ -6,7 +6,7 @@
 
 /* Contact Bar */
 .contact-bar {
-    font-family: 'Roboto', Arial;
+    font-family: 'Roboto', 'Roboto Fallback', Arial;
     position: fixed;
     top: 8px;
     right: 20px;
@@ -110,6 +110,16 @@
     position: relative;
     overflow: hidden;
     isolation: isolate;
+}
+
+.language-btn {
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 

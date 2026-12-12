@@ -53,7 +53,6 @@
                     <g transform="translate(390 254)"><path d="M-4 0l3 3 5.5-6" class="sd-stroke-ok sd-stroke-bold"/></g>
                 </g>
             }
-
             @case ('mail') {
                 <g class="a-up">
                     <rect class="sd-card" x="20" y="28" width="236" height="264" rx="12"/>
@@ -107,7 +106,6 @@
                     <g class="a-pop" style="--d: 1.05s"><rect x="406" y="246" width="46" height="26" rx="8" class="sd-ok-tint"/><text x="429" y="263" text-anchor="middle" class="fs-9 fw-7 sd-ok-text">DMARC</text></g>
                 </g>
             }
-
             @case ('domains') {
                 <g class="a-up">
                     <rect class="sd-card sd-float" x="20" y="24" width="440" height="52" rx="26"/>
@@ -152,7 +150,6 @@
                     }
                 </g>
             }
-
             @case ('webapps') {
                 <g class="a-up">
                     <rect class="sd-card" x="20" y="20" width="440" height="280" rx="12"/>
@@ -198,7 +195,6 @@
                     <text x="172" y="161.5" class="fs-10 fw-7 sd-ink">{{ 'SERVICES.DIAGRAM.NEW_BOOKING' | translate }}</text>
                 </g>
             }
-
             @case ('pwa') {
                 <g class="a-up">
                     <rect class="sd-card" x="20" y="36" width="236" height="212" rx="12"/>
@@ -255,7 +251,6 @@
                     <text x="174" y="281" class="fs-9 fw-7 sd-ink">{{ 'SERVICES.DIAGRAM.PUSH' | translate }}</text>
                 </g>
             }
-
             @case ('mobile') {
                 @for (phone of [{ x: 56, ios: true }, { x: 284, ios: false }]; track phone.x; let p = $index) {
                     <g class="a-up" [style.--d]="(p * 0.15) + 's'">
@@ -294,7 +289,6 @@
                     <path d="M234 154l-6 6 6 6M246 154l6 6-6 6M242 151l-4 18" class="sd-stroke-white"/>
                 </g>
             }
-
             @case ('api') {
                 <g class="a-pop">
                     <rect class="sd-card sd-float" x="20" y="40" width="104" height="96" rx="12"/>
@@ -334,6 +328,116 @@
                     <circle cx="314" cy="288" r="4" class="sd-ok api-dot"/>
                     <text x="326" y="292" class="fs-10 fw-7 sd-ink">42 ms</text>
                     <text x="446" y="292" text-anchor="end" class="fs-9 sd-muted sd-mono">REST · JSON</text>
+                </g>
+            }
+            @case ('mcp') {
+                <g class="a-up">
+                    <rect class="sd-card" x="20" y="24" width="252" height="272" rx="12"/>
+                    <circle cx="42" cy="48" r="11" class="sd-cta"/>
+                    <path d="M42 41.5l1.5 4.9 4.9 1.6-4.9 1.6-1.5 4.9-1.5-4.9-4.9-1.6 4.9-1.6z" class="sd-white"/>
+                    <text x="60" y="52.5" class="fs-12 fw-7 sd-ink">{{ 'SERVICES.DIAGRAM.ASSISTANT' | translate }}</text>
+                    <line x1="20" y1="72" x2="272" y2="72" class="sd-line"/>
+                    <g class="a-up" style="--d: .3s">
+                        <rect x="56" y="86" width="200" height="30" rx="15" class="sd-cta"/>
+                        <text x="242" y="105" text-anchor="end" class="fs-10 sd-on-cta">{{ 'SERVICES.DIAGRAM.MCP_QUESTION' | translate }}</text>
+                    </g>
+                    <g class="a-pop" style="--d: .8s">
+                        <rect x="36" y="130" width="168" height="26" rx="13" class="sd-skel"/>
+                        <text x="50" y="147" class="fs-9 sd-mono"><tspan class="fw-7 sd-accent-text">MCP</tspan><tspan class="sd-muted"> · list_invoices</tspan></text>
+                    </g>
+                    <g class="a-pop" style="--d: 1.1s">
+                        <circle cx="190" cy="143" r="8" class="sd-ok-tint"/>
+                        <path d="M186.5 143l2.5 2.5 4.5-5" class="sd-stroke-ok"/>
+                    </g>
+                    <g class="a-up" style="--d: 1.3s">
+                        <rect x="36" y="170" width="214" height="58" rx="14" class="sd-tint"/>
+                        <text x="52" y="192" class="fs-10 sd-ink">{{ 'SERVICES.DIAGRAM.MCP_ANSWER' | translate }}</text>
+                        <rect x="52" y="203" width="150" height="5" rx="2.5" class="sd-skel-strong a-draw-x" style="--d: 1.5s"/>
+                        <rect x="52" y="213" width="104" height="5" rx="2.5" class="sd-skel-strong a-draw-x" style="--d: 1.6s"/>
+                    </g>
+                    <rect x="36" y="246" width="220" height="34" rx="17" class="sd-skel"/>
+                    <rect x="54" y="260" width="96" height="6" rx="3" class="sd-skel-strong"/>
+                    <circle cx="238" cy="263" r="11" class="sd-cta"/>
+                    <path d="M238 268v-10M234 262l4-4 4 4" class="sd-stroke-white"/>
+                </g>
+                <path d="M272 100H300" class="sd-flow"/>
+                <path d="M272 124H300" class="sd-flow sd-flow-rev"/>
+                <circle cx="272" cy="100" r="3.5" class="sd-cta sd-packet mcp-packet"/>
+                <circle cx="300" cy="124" r="3.5" class="sd-cta sd-packet mcp-packet-rev"/>
+                <g class="a-up" style="--d: .2s">
+                    <rect class="sd-code" x="300" y="24" width="160" height="152" rx="12"/>
+                    <text x="316" y="49" class="fs-11 fw-7 c-white">MCP server</text>
+                    <circle cx="444" cy="45" r="4" class="sd-ok api-dot"/>
+                    <line x1="300" y1="62" x2="460" y2="62" class="c-sep"/>
+                    <rect x="308" y="72" width="144" height="20" rx="6" class="c-green-bg mcp-hl"/>
+                    @for (tool of mcpTools; track tool; let i = $index) {
+                        <text x="318" [attr.y]="86 + i * 24" class="fs-9 sd-mono a-type" [style.--d]="(0.5 + i * 0.1) + 's'"><tspan class="c-green">› </tspan><tspan [class]="i === 0 ? 'c-blue' : 'c-white'">{{ tool }}</tspan></text>
+                    }
+                </g>
+                <path d="M380 176V192" class="sd-flow"/>
+                <g class="a-pop" style="--d: .5s">
+                    <rect class="sd-card sd-float" x="300" y="192" width="160" height="104" rx="12"/>
+                    <path d="M316 210c0-2.8 5.4-5 12-5s12 2.2 12 5-5.4 5-12 5-12-2.2-12-5zM316 210v14c0 2.8 5.4 5 12 5s12-2.2 12-5v-14M316 217c0 2.8 5.4 5 12 5s12-2.2 12-5" class="sd-stroke-accent"/>
+                    <text x="350" y="221" class="fs-11 fw-7 sd-ink">{{ 'SERVICES.DIAGRAM.YOUR_SOFTWARE' | translate }}</text>
+                    <rect x="314" y="248" width="50" height="26" rx="8" class="sd-ok-tint"/>
+                    <text x="339" y="265" text-anchor="middle" class="fs-9 fw-7 sd-ok-text">OAuth</text>
+                    <rect x="370" y="248" width="78" height="26" rx="8" class="sd-tint"/>
+                    <text x="409" y="265" text-anchor="middle" class="fs-9 fw-7 sd-accent-text">{{ 'SERVICES.DIAGRAM.READ_ONLY' | translate }}</text>
+                </g>
+            }
+            @case ('qr') {
+                <g class="a-up">
+                    <rect class="sd-card sd-float" x="20" y="24" width="196" height="272" rx="12"/>
+                    <rect x="40" y="40" width="100" height="10" rx="5" class="sd-ink-soft"/>
+                    <rect x="47" y="66" width="142" height="142" rx="12" class="sd-skel"/>
+                    @for (finder of qrFinders; track finder.x + '-' + finder.y; let i = $index) {
+                        <g class="a-pop" [style.--d]="(0.2 + i * 0.1) + 's'">
+                            <rect [attr.x]="finder.x + 3" [attr.y]="finder.y + 3" width="36" height="36" rx="10" class="qr-finder"/>
+                            <rect [attr.x]="finder.x + 12" [attr.y]="finder.y + 12" width="18" height="18" rx="5" class="sd-accent"/>
+                        </g>
+                    }
+                    <g class="a-fade" style="--d: .45s">
+                        @for (m of qrModules; track m.x + '-' + m.y) {
+                            <circle [attr.cx]="m.x" [attr.cy]="m.y" r="2.6" class="sd-ink"/>
+                        }
+                    </g>
+                    <rect x="50" y="70" width="136" height="3" rx="1.5" class="sd-accent qr-scan"/>
+                    <rect x="58" y="222" width="120" height="26" rx="13" class="sd-cta"/>
+                    <text x="118" y="239" text-anchor="middle" class="fs-10 fw-7 sd-on-cta">{{ 'SERVICES.DIAGRAM.SCAN_ME' | translate }}</text>
+                    <rect x="40" y="262" width="140" height="6" rx="3" class="sd-skel-strong"/>
+                    <rect x="40" y="274" width="96" height="6" rx="3" class="sd-skel"/>
+                </g>
+                <path d="M216 80H244" class="sd-flow"/>
+                <circle cx="216" cy="80" r="3.5" class="sd-cta sd-packet qr-packet"/>
+                <g class="a-up" style="--d: .3s">
+                    <rect class="sd-card sd-float" x="244" y="24" width="216" height="116" rx="12"/>
+                    <text x="260" y="46" class="fs-10 fw-7 sd-muted">{{ 'SERVICES.DIAGRAM.DESTINATION' | translate }}</text>
+                    <circle cx="444" cy="42" r="4" class="sd-ok dom-live"/>
+                    <g class="qr-pick">
+                        <rect x="252" y="56" width="200" height="22" rx="7" class="sd-tint"/>
+                        <circle cx="264" cy="67" r="2.6" class="sd-accent"/>
+                    </g>
+                    @for (y of [67, 93, 119]; track y) {
+                        <circle cx="264" [attr.cy]="y" r="5" class="sd-stroke-muted qr-radio"/>
+                    }
+                    <circle cx="282" cy="67" r="5.5" class="sd-stroke-muted qr-icon"/>
+                    <path d="M276.5 67h11M282 61.5c2 1.6 2 9.4 0 11M282 61.5c-2 1.6-2 9.4 0 11" class="sd-stroke-muted qr-icon"/>
+                    <text x="296" y="70.5" class="fs-10 sd-ink">{{ domain() }}.be</text>
+                    <path d="M279 87h6a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V88a1 1 0 0 1 1-1zM281.5 96.5h1" class="sd-stroke-muted qr-icon"/>
+                    <text x="296" y="96.5" class="fs-10 sd-ink">+32 3 123 45 67</text>
+                    <path d="M277 115h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1zM276.5 116l5.5 3.8 5.5-3.8" class="sd-stroke-muted qr-icon"/>
+                    <text x="296" y="122.5" class="fs-10 sd-ink">info&#64;{{ domain() }}.be</text>
+                </g>
+                <g class="a-up" style="--d: .45s">
+                    <rect class="sd-card" x="244" y="156" width="216" height="140" rx="12"/>
+                    <text x="260" y="180" class="fs-11 fw-7 sd-ink">{{ 'SERVICES.DIAGRAM.SCANS' | translate }}</text>
+                    <text x="444" y="180" text-anchor="end" class="fs-10 fw-7 sd-ok-text">+18%</text>
+                    <text x="260" y="206" class="fs-15 fw-9 sd-ink">312</text>
+                    <text x="292" y="205" class="fs-9 sd-muted">{{ 'SERVICES.DIAGRAM.THIS_WEEK' | translate }}</text>
+                    <line x1="260" y1="282.5" x2="444" y2="282.5" class="sd-line"/>
+                    @for (h of qrBars; track $index; let i = $index; let last = $last) {
+                        <rect [attr.x]="262 + i * 26" [attr.y]="282 - h" width="18" [attr.height]="h" rx="4" [class]="'a-grow-y ' + (last ? 'sd-cta' : 'sd-bar')" [style.--d]="(0.6 + i * 0.07) + 's'"/>
+                    }
                 </g>
             }
         }

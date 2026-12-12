@@ -59,6 +59,29 @@ export class ServiceDiagramComponent {
         { type: 'CNAME', value: 'www' }
     ];
 
+    readonly mcpTools = ['list_invoices', 'get_customer', 'search_customers', 'revenue_summary'];
+
+    readonly qrFinders = [{ x: 55, y: 74 }, { x: 139, y: 74 }, { x: 55, y: 158 }];
+
+    readonly qrModules = ServiceDiagramComponent.buildQrModules();
+
+    readonly qrBars = [30, 42, 26, 48, 56, 40, 66];
+
+    private static buildQrModules(): { x: number; y: number }[] {
+        const size = 21;
+        const inFinder = (c: number, r: number) => (c < 8 && r < 8) || (c > 12 && r < 8) || (c < 8 && r > 12);
+        const modules: { x: number; y: number }[] = [];
+        let seed = 7;
+        for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+                seed = (seed * 1103515245 + 12345) % 2147483648;
+                if (inFinder(c, r) || seed % 100 >= 52) continue;
+                modules.push({ x: 58 + c * 6, y: 77 + r * 6 });
+            }
+        }
+        return modules;
+    }
+
     domain(): string {
         const value = this.translate.instant('SERVICES.DIAGRAM.DOMAIN');
         return value && value !== 'SERVICES.DIAGRAM.DOMAIN' ? value : 'jouwbedrijf';
