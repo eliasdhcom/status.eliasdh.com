@@ -29,6 +29,7 @@ export class ContactBarComponent implements OnInit, OnDestroy {
     visible: boolean = true;
 
     private idleTimer: ReturnType<typeof setTimeout> | null = null;
+    private hoverTimer: ReturnType<typeof setTimeout> | null = null;
     private readonly idleDelay = 2500;
     private lastMouseMoveHandled = 0;
     private readonly mouseMoveThrottle = 150;
@@ -50,6 +51,7 @@ export class ContactBarComponent implements OnInit, OnDestroy {
 
     ngOnDestroy(): void {
         if (this.idleTimer) clearTimeout(this.idleTimer);
+        this.clearHoverTimer();
     }
 
     private resetIdleTimer(): void {
@@ -98,13 +100,38 @@ export class ContactBarComponent implements OnInit, OnDestroy {
 
     toggleServices(event: Event): void {
         event.stopPropagation();
-        if (this.servicesOpen) {
+        this.clearHoverTimer();
+        if (this.servicesOpen && !this.canHover) {
             this.servicesOpen = false;
             return;
         }
+        this.openServices();
+    }
+
+    hoverServices(inside: boolean): void {
+        if (!this.canHover) return;
+        this.clearHoverTimer();
+        this.hoverTimer = setTimeout(() => {
+            this.hoverTimer = null;
+            if (inside) this.openServices();
+            else this.servicesOpen = false;
+        }, inside ? 80 : 250);
+    }
+
+    private openServices(): void {
+        if (this.servicesOpen) return;
         this.activeService = 'web';
         this.dropdownOpen = false;
         this.servicesOpen = true;
+    }
+
+    private get canHover(): boolean {
+        return isPlatformBrowser(this.platformId) && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    }
+
+    private clearHoverTimer(): void {
+        if (this.hoverTimer) clearTimeout(this.hoverTimer);
+        this.hoverTimer = null;
     }
 
     closeServices(restoreFocus: boolean = false): void {
