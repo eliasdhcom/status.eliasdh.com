@@ -26,6 +26,7 @@ export class FooterComponent implements OnInit {
     private readonly consent = inject(ConsentService);
     currentYear: number = new Date().getFullYear();
     readonly services = SERVICES;
+    readonly serviceRows = Math.ceil(SERVICES.length / 2);
 
     ngOnInit(): void {
         this.currentYear = new Date().getFullYear();
