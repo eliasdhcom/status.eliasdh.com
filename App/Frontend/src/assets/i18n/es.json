@@ -92,6 +92,7 @@
     "MENU": "Servicios",
     "GROUP_PRESENCE": "Presencia online",
     "GROUP_BUILD": "Desarrollo a medida",
+    "GROUP_INFRA": "Infraestructura",
     "DIAGRAM": {
       "DOMAIN": "tuempresa",
       "COMPANY": "Tu Empresa SL",
@@ -124,7 +125,12 @@
       "SCAN_ME": "Escanéame",
       "DESTINATION": "Destino",
       "SCANS": "Escaneos",
-      "THIS_WEEK": "esta semana"
+      "THIS_WEEK": "esta semana",
+      "NETWORK": "Red",
+      "STAFF": "Personal",
+      "GUESTS": "Clientes",
+      "REGISTER": "Caja",
+      "ONLINE": "Todo en línea"
     },
     "WEB": {
       "NAME": "Sitios web",
@@ -161,6 +167,10 @@
     "MCP": {
       "NAME": "Integraciones MCP",
       "SHORT": "Tu software en tu asistente de IA"
+    },
+    "NETWORK": {
+      "NAME": "Redes y wifi",
+      "SHORT": "UniFi, del café al campus"
     }
   },
   "SEO": {

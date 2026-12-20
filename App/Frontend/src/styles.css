@@ -326,10 +326,6 @@ select {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 35%, transparent);
 }
 
-.global-button:hover svg.global-button-arrow {
-    transform: translateX(3px);
-}
-
 .global-button:active {
     transform: translateY(0) scale(0.98);
 }

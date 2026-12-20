@@ -440,6 +440,61 @@
                     }
                 </g>
             }
+            @case ('network') {
+                <g class="a-fade">
+                    @for (d of netCables; track d; let i = $index) {
+                        <path class="net-tube" [attr.d]="d"/>
+                        <path class="net-core" [attr.d]="d"/>
+                        <circle class="net-pk" r="3"><animateMotion [attr.dur]="(2.4 + i * 0.4) + 's'" repeatCount="indefinite" [attr.path]="d"/></circle>
+                    }
+                </g>
+                <g class="a-pop">
+                    <circle cx="64" cy="54" r="20" class="net-halo"/>
+                    <circle cx="64" cy="54" r="14" class="sd-accent"/>
+                    <circle cx="64" cy="54" r="7" class="net-globe"/>
+                    <ellipse cx="64" cy="54" rx="3" ry="7" class="net-globe"/>
+                    <path d="M57 54h14" class="net-globe"/>
+                </g>
+                <g class="a-pop" style="--d: .15s">
+                    <rect x="34" y="114" width="60" height="28" rx="6" class="net-dev"/>
+                    <circle cx="43" cy="133.5" r="1.6" class="sd-accent"/>
+                    @for (x of [52, 59, 66, 73, 80]; track x) {
+                        <rect [attr.x]="x" y="131" width="5" height="5" rx=".6" class="net-port"/>
+                    }
+                </g>
+                <text x="64" y="160" text-anchor="middle" class="fs-9 fw-7 sd-muted">Cloud Gateway</text>
+                <g class="a-pop" style="--d: .25s">
+                    <rect x="150" y="118" width="140" height="20" rx="3" class="net-metal"/>
+                    <rect x="159" y="121" width="15" height="14" rx="1.5" class="net-lcd"/>
+                    @for (port of netPorts; track $index) {
+                        <rect [attr.x]="port.x" [attr.y]="port.y" width="6" height="5" rx=".6" class="net-port"/>
+                    }
+                    <rect x="279" y="122.5" width="7" height="11" rx=".8" class="net-port"/>
+                </g>
+                <text x="220" y="108" text-anchor="middle" class="fs-9 fw-7 sd-muted">Pro Max 24 PoE</text>
+                @for (x of netAps; track x; let i = $index) {
+                    <g class="a-pop" [style.--d]="(0.35 + i * 0.1) + 's'">
+                        <circle [attr.cx]="x" cy="262" r="24" class="sd-ring net-wave" [style.animation-delay]="(i * 0.8) + 's'"/>
+                        <circle [attr.cx]="x" cy="262" r="23" class="net-halo"/>
+                        <rect [attr.x]="x - 15" y="247" width="30" height="30" rx="8" class="net-dev"/>
+                        <circle [attr.cx]="x" cy="262" r="3.6" class="net-led-ring"/>
+                    </g>
+                    <text [attr.x]="x" y="302" text-anchor="middle" class="fs-9 fw-7 sd-muted">U7 Pro</text>
+                }
+                <g class="a-up" style="--d: .45s">
+                    <rect class="sd-card sd-float" x="318" y="24" width="142" height="150" rx="12"/>
+                    <text x="334" y="49" class="fs-11 fw-7 sd-ink">{{ 'SERVICES.DIAGRAM.NETWORK' | translate }}</text>
+                    <circle cx="444" cy="45" r="4" class="sd-ok dom-live"/>
+                    @for (row of netRows; track row.key; let i = $index) {
+                        <circle cx="338" [attr.cy]="74 + i * 26" r="4" [attr.class]="row.cls"/>
+                        <text x="348" [attr.y]="78 + i * 26" class="fs-10 sd-ink">{{ 'SERVICES.DIAGRAM.' + row.key | translate }}</text>
+                        <text x="444" [attr.y]="78 + i * 26" text-anchor="end" class="fs-10 fw-7 sd-ink">{{ row.count }}</text>
+                    }
+                    <line x1="318" y1="140" x2="460" y2="140" class="sd-line"/>
+                    <path d="M334 157l3 3 5.5-6" class="sd-stroke-ok sd-stroke-bold"/>
+                    <text x="350" y="161" class="fs-10 fw-7 sd-ok-text">{{ 'SERVICES.DIAGRAM.ONLINE' | translate }}</text>
+                </g>
+            }
         }
     </svg>
 </div>

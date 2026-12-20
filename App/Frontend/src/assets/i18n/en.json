@@ -92,6 +92,7 @@
     "MENU": "Services",
     "GROUP_PRESENCE": "Online presence",
     "GROUP_BUILD": "Custom built",
+    "GROUP_INFRA": "Infrastructure",
     "DIAGRAM": {
       "DOMAIN": "yourcompany",
       "COMPANY": "Your Company Ltd",
@@ -124,7 +125,12 @@
       "SCAN_ME": "Scan me",
       "DESTINATION": "Destination",
       "SCANS": "Scans",
-      "THIS_WEEK": "this week"
+      "THIS_WEEK": "this week",
+      "NETWORK": "Network",
+      "STAFF": "Staff",
+      "GUESTS": "Guests",
+      "REGISTER": "POS",
+      "ONLINE": "All online"
     },
     "WEB": {
       "NAME": "Websites",
@@ -161,6 +167,10 @@
     "MCP": {
       "NAME": "MCP integrations",
       "SHORT": "Your software in your AI assistant"
+    },
+    "NETWORK": {
+      "NAME": "Networks & Wi-Fi",
+      "SHORT": "UniFi, from café to campus"
     }
   },
   "SEO": {

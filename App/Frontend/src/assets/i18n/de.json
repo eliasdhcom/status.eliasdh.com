@@ -92,6 +92,7 @@
     "MENU": "Leistungen",
     "GROUP_PRESENCE": "Online-Präsenz",
     "GROUP_BUILD": "Individuell entwickelt",
+    "GROUP_INFRA": "Infrastruktur",
     "DIAGRAM": {
       "DOMAIN": "deinefirma",
       "COMPANY": "Deine Firma GmbH",
@@ -124,7 +125,12 @@
       "SCAN_ME": "Scan mich",
       "DESTINATION": "Ziel",
       "SCANS": "Scans",
-      "THIS_WEEK": "diese Woche"
+      "THIS_WEEK": "diese Woche",
+      "NETWORK": "Netzwerk",
+      "STAFF": "Personal",
+      "GUESTS": "Gäste",
+      "REGISTER": "Kasse",
+      "ONLINE": "Alles online"
     },
     "WEB": {
       "NAME": "Websites",
@@ -161,6 +167,10 @@
     "MCP": {
       "NAME": "MCP-Integrationen",
       "SHORT": "Ihre Software im KI-Assistenten"
+    },
+    "NETWORK": {
+      "NAME": "Netzwerke & WLAN",
+      "SHORT": "UniFi, vom Café bis zum Campus"
     }
   },
   "SEO": {

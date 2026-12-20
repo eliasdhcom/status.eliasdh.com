@@ -6,8 +6,8 @@
 
 import { Language, mainSiteUrl } from '../../seo/site.config';
 
-export type ServiceSlug = 'web' | 'mail' | 'domains' | 'webapps' | 'pwa' | 'mobile' | 'api' | 'mcp' | 'qr';
-export type ServiceGroup = 'presence' | 'build';
+export type ServiceSlug = 'web' | 'mail' | 'domains' | 'webapps' | 'pwa' | 'mobile' | 'api' | 'mcp' | 'qr' | 'network';
+export type ServiceGroup = 'presence' | 'build' | 'infra';
 
 export interface ServiceDef {
     slug: ServiceSlug;
@@ -70,12 +70,19 @@ export const SERVICES: ServiceDef[] = [
         key: 'MCP',
         group: 'build',
         icon: ['M12 8V4H8', 'M6 8h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z', 'M2 14h2', 'M20 14h2', 'M15 13v2', 'M9 13v2']
+    },
+    {
+        slug: 'network',
+        key: 'NETWORK',
+        group: 'infra',
+        icon: ['M16 16h6v6h-6z', 'M2 16h6v6H2z', 'M9 2h6v6H9z', 'M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3', 'M12 12V8']
     }
 ];
 
 export const SERVICE_GROUPS: { id: ServiceGroup; labelKey: string }[] = [
     { id: 'presence', labelKey: 'SERVICES.GROUP_PRESENCE' },
-    { id: 'build', labelKey: 'SERVICES.GROUP_BUILD' }
+    { id: 'build', labelKey: 'SERVICES.GROUP_BUILD' },
+    { id: 'infra', labelKey: 'SERVICES.GROUP_INFRA' }
 ];
 
 export function servicePath(slug: ServiceSlug): string {

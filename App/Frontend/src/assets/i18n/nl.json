@@ -92,6 +92,7 @@
     "MENU": "Diensten",
     "GROUP_PRESENCE": "Online aanwezig",
     "GROUP_BUILD": "Op maat gebouwd",
+    "GROUP_INFRA": "Infrastructuur",
     "DIAGRAM": {
       "DOMAIN": "jouwbedrijf",
       "COMPANY": "Jouwbedrijf BV",
@@ -124,7 +125,12 @@
       "SCAN_ME": "Scan mij",
       "DESTINATION": "Bestemming",
       "SCANS": "Scans",
-      "THIS_WEEK": "deze week"
+      "THIS_WEEK": "deze week",
+      "NETWORK": "Netwerk",
+      "STAFF": "Personeel",
+      "GUESTS": "Gasten",
+      "REGISTER": "Kassa",
+      "ONLINE": "Alles online"
     },
     "WEB": {
       "NAME": "Websites",
@@ -161,6 +167,10 @@
     "MCP": {
       "NAME": "MCP-integraties",
       "SHORT": "Je software in je AI-assistent"
+    },
+    "NETWORK": {
+      "NAME": "Netwerken & wifi",
+      "SHORT": "UniFi, van café tot campus"
     }
   },
   "SEO": {

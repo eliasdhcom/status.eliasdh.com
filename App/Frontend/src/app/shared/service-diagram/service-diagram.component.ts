@@ -67,6 +67,18 @@ export class ServiceDiagramComponent {
 
     readonly qrBars = [30, 42, 26, 48, 56, 40, 66];
 
+    readonly netCables = ['M64 54V128', 'M64 128H220', 'M182 128V200H110V262', 'M220 128V262', 'M258 128V200H330V262'];
+
+    readonly netPorts = Array.from({ length: 24 }, (_, i) => ({ x: 182 + (i % 12) * 8 + Math.floor((i % 12) / 6) * 2, y: 121 + Math.floor(i / 12) * 8 }));
+
+    readonly netAps = [110, 220, 330];
+
+    readonly netRows = [
+        { key: 'STAFF', count: 18, cls: 'sd-accent' },
+        { key: 'GUESTS', count: 24, cls: 'net-guest' },
+        { key: 'REGISTER', count: 2, cls: 'sd-ok' }
+    ];
+
     private static buildQrModules(): { x: number; y: number }[] {
         const size = 21;
         const inFinder = (c: number, r: number) => (c < 8 && r < 8) || (c > 12 && r < 8) || (c < 8 && r > 12);
