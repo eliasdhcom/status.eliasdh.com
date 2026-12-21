@@ -4,7 +4,6 @@
     * @since 11/02/2026
 **/
 
-/* Page Header */
 .page-header {
     position: relative;
     z-index: 1;
@@ -84,4 +83,3 @@
         display: none;
     }
 }
-/* Page Header */

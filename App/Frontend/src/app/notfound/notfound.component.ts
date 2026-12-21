@@ -4,7 +4,7 @@
     * @since 05/11/2026
 **/
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SharedModule } from '../shared/shared.module';
@@ -16,6 +16,7 @@ import { mainSiteUrl } from '../seo/site.config';
     selector: 'app-notfound',
     templateUrl: './notfound.component.html',
     imports: [SharedModule, RouterLink, TranslatePipe, LocalizePipe],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true
 })
 

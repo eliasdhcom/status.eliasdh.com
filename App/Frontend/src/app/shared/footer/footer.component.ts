@@ -4,7 +4,7 @@
     * @since 05/11/2026
 **/
 
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LocalizePipe } from '../../seo/localize.pipe';
@@ -18,6 +18,7 @@ import { SERVICES, ServiceSlug, servicePath } from '../service-diagram/service-c
     templateUrl: './footer.component.html',
     styleUrls: ['./footer.component.css'],
     imports: [TranslatePipe, RouterLink, LocalizePipe],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true
 })
 

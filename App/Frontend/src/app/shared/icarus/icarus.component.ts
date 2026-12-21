@@ -4,8 +4,8 @@
     * @since 12/12/2026
 **/
 
-import { ChangeDetectionStrategy, Component, DestroyRef, NgZone, PLATFORM_ID, inject } from '@angular/core';
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, DestroyRef, NgZone, PLATFORM_ID, inject, DOCUMENT } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import settings from '../../../assets/data/icarus.json';
 
 const ICARUS_API = 'https://app.eliasdh.com';

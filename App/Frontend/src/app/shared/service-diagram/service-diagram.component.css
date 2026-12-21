@@ -4,7 +4,6 @@
     * @since 19/11/2026
 **/
 
-/* Service Diagram */
 :host {
     --sd-card: #ffffff;
     --sd-ink: var(--text);
@@ -396,4 +395,3 @@
         opacity: 0;
     }
 }
-/* Service Diagram */

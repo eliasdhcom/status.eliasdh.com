@@ -4,7 +4,6 @@
     * @since 01/01/2025
 **/
 
-/* Footer */
 .footer {
     border-top: 1px solid var(--border);
     background: var(--surface);
@@ -206,4 +205,3 @@
         column-gap: 20px;
     }
 }
-/* Footer */

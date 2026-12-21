@@ -4,9 +4,9 @@
     * @since 01/01/2025
 **/
 
-import { Component, OnInit, OnDestroy, HostListener, ElementRef, PLATFORM_ID, ViewChild, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, ElementRef, PLATFORM_ID, ViewChild, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TranslatePipe } from "@ngx-translate/core";
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { LanguageService } from '../../services/language.service';
 import { LANGUAGES, LANGUAGE_NAMES, Language } from '../../seo/site.config';
 import { SERVICES, SERVICE_GROUPS, ServiceDef, ServiceGroup, ServiceSlug, serviceUrl } from '../service-diagram/service-catalog';
@@ -16,7 +16,8 @@ import { ServiceDiagramComponent } from '../service-diagram/service-diagram.comp
     selector: 'app-contact-bar',
     templateUrl: './contact-bar.component.html',
     styleUrls: ['./contact-bar.component.css'],
-    imports: [TranslatePipe, CommonModule, ServiceDiagramComponent],
+    imports: [TranslatePipe, ServiceDiagramComponent],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true
 })
 

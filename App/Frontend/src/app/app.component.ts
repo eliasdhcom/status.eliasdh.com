@@ -4,7 +4,7 @@
     * @since 05/11/2026
 **/
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router, NavigationEnd, RouterModule } from '@angular/router';
 import { filter, take } from 'rxjs/operators';
 import { ThemeService } from './services/theme.service';
@@ -17,6 +17,7 @@ import { IcarusComponent } from './shared/icarus/icarus.component';
     selector: 'app-root',
     standalone: true,
     imports: [RouterModule, CookieConsentComponent, IcarusComponent],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `<router-outlet></router-outlet><app-cookie-consent></app-cookie-consent><app-icarus></app-icarus>`
 })
 

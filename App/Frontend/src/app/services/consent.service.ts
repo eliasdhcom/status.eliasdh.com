@@ -12,7 +12,6 @@ import { CONSENT_CONFIG } from './consent.config';
 
 export type ConsentStatus = 'accepted' | 'declined' | null;
 
-/** What this website stores after consent; the shared banner builds its text from this. */
 export type ConsentStoredItem = 'language' | 'theme' | 'display' | 'cart' | 'builder';
 
 export interface ConsentBannerOptions {
@@ -22,15 +21,10 @@ export interface ConsentBannerOptions {
 }
 
 export interface ConsentConfig extends ConsentBannerOptions {
-    /** Shown in the banner text, so it must match what the site really stores. */
     store: ConsentStoredItem[];
-    /** localStorage keys that are removed when the visitor declines. */
     optionalKeys: string[];
-    /** The site shows a Google Maps embed (only after consent, see ConsentEmbedComponent). */
     maps?: boolean;
-    /** Load the EliasDH visit counter after consent: true for the default URL, or the script URL. */
     stats?: boolean | string;
-    /** Where the shared banner is loaded from; defaults to eliasdh.com. */
     scriptUrl?: string;
 }
 
@@ -44,7 +38,6 @@ interface SharedConsent {
     subscribe(listener: (status: ConsentStatus) => void): () => void;
 }
 
-/** The cookie banner is the same for every EliasDH website and is served by eliasdh.com. */
 export const CONSENT_SCRIPT_URL = 'https://eliasdh.com/assets/consent/consent.js';
 
 @Injectable({ providedIn: 'root' })
@@ -86,7 +79,6 @@ export class ConsentService {
         this.externalForSession.set(true);
     }
 
-    /** Takes over a choice made elsewhere (for example on another kiosk screen) without asking again. */
     applyShared(value: string | null): void {
         if ((value !== 'accepted' && value !== 'declined') || this.status() === value) return;
         this.silent = true;
@@ -98,7 +90,6 @@ export class ConsentService {
         }
     }
 
-    /** Runtime banner options, such as the current language. */
     configure(options: ConsentBannerOptions): void {
         Object.assign(this.options, options);
         this.shared?.init(options);

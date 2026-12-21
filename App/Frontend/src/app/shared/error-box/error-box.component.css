@@ -4,7 +4,6 @@
     * @since 11/02/2026
 **/
 
-/* Error Box */
 .error-box-container {
     display: flex;
     flex-direction: column;
@@ -29,4 +28,3 @@
     text-align: center;
     margin: 0;
 }
-/* Error Box */

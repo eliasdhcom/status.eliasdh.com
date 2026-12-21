@@ -4,8 +4,8 @@
     * @since 03/06/2026
 **/
 
-import { Injectable, Inject } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { Injectable, Inject, DOCUMENT } from '@angular/core';
+
 import { safeGetItem, safeSetPreference } from './safe-storage';
 
 @Injectable({

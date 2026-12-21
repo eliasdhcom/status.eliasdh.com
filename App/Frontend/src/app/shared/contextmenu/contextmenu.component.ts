@@ -4,7 +4,7 @@
     * @since 01/01/2025
 **/
 
-import { Component, HostListener, ElementRef, afterNextRender } from '@angular/core';
+import { Component, HostListener, ElementRef, afterNextRender, ChangeDetectionStrategy } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { safeSetPreference } from '../../services/safe-storage';
@@ -18,6 +18,7 @@ const EDGE = 8;
     templateUrl: './contextmenu.component.html',
     styleUrls: ['./contextmenu.component.css'],
     imports: [TranslatePipe, CommonModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true
 })
 export class ContextMenuComponent {

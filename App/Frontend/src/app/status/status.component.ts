@@ -4,7 +4,7 @@
     * @since 05/11/2026
 **/
 
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Subject } from 'rxjs';
@@ -24,6 +24,7 @@ const STALE_AFTER_INTERVALS = 4;
     standalone: true,
     imports: [DatePipe, SharedModule, TranslatePipe, ServiceRowComponent],
     templateUrl: './status.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./status.component.css']
 })
 

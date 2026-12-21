@@ -4,15 +4,16 @@
     * @since 11/02/2026
 **/
 
-import { Component, Input } from '@angular/core';
-import { NgIf } from '@angular/common';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+
 import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
     selector: 'app-loading-spinner',
     templateUrl: './loading-spinner.component.html',
     styleUrls: ['./loading-spinner.component.css'],
-    imports: [NgIf, TranslatePipe],
+    imports: [TranslatePipe],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true
 })
 

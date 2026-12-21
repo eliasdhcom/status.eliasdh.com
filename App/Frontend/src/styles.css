@@ -4,7 +4,6 @@
     * @since 01/01/2025
 **/
 
-/* Global Styles */
 :root,
 :root[data-theme="light"] {
     color-scheme: light;
@@ -693,9 +692,7 @@ select {
     color: var(--background);
     border-radius: var(--radius-lg);
 }
-/* Global Styles */
 
-/* Colors of the shared EliasDH cookie banner (loaded from eliasdh.com, see ConsentService) */
 eliasdh-consent {
     --cc-bg: #f6f7f9;
     --cc-text: #0c0e11;

@@ -4,7 +4,6 @@
     * @since 05/11/2026
 **/
 
-/* Status */
 .status-page {
     display: flex;
     flex-direction: column;
@@ -230,4 +229,3 @@
         margin-left: 24px;
     }
 }
-/* Status */

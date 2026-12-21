@@ -4,7 +4,6 @@
     * @since 05/11/2026
 **/
 
-/* Service Row */
 :host {
     display: block;
     padding: 22px 24px;
@@ -152,4 +151,3 @@
         font-size: 0.75rem;
     }
 }
-/* Service Row */

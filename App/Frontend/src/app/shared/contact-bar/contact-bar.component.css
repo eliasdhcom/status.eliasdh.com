@@ -4,7 +4,6 @@
     * @since 01/01/2025
 **/
 
-/* Contact Bar */
 .contact-bar {
     font-family: 'Roboto', 'Roboto Fallback', Arial;
     position: fixed;
@@ -160,7 +159,6 @@
     margin: 2px 5px;
 }
 
-/* Services mega menu */
 .contact-bar-services {
     border: 0;
     background: none;
@@ -399,4 +397,3 @@
         display: none;
     }
 }
-/* Contact Bar */

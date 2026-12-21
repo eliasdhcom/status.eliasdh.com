@@ -4,7 +4,7 @@
     * @since 05/11/2026
 **/
 
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from "@ngx-translate/core";
@@ -15,6 +15,7 @@ import { LocalizePipe } from '../../seo/localize.pipe';
     templateUrl: './page-header.component.html',
     styleUrls: ['./page-header.component.css'],
     imports: [NgTemplateOutlet, TranslatePipe, RouterLink, LocalizePipe],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true
 })
 

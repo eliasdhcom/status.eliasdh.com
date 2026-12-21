@@ -4,7 +4,7 @@
     * @since 05/11/2026
 **/
 
-import { Component, HostListener, Input, OnInit, inject } from '@angular/core';
+import { Component, HostListener, Input, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { LanguageService } from '../../services/language.service';
 import { DayBucket, DayLevel, ServiceReport, dayAvailability, dayLevel } from '../status.models';
@@ -19,6 +19,7 @@ const NARROW_BREAKPOINT = 600;
     templateUrl: './service-row.component.html',
     styleUrls: ['./service-row.component.css'],
     imports: [TranslatePipe],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true
 })
 

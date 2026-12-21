@@ -4,15 +4,16 @@
     * @since 11/02/2026
 **/
 
-import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { NgIf } from '@angular/common';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+
 import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
     selector: 'app-error-box',
     templateUrl: './error-box.component.html',
     styleUrls: ['./error-box.component.css'],
-    imports: [NgIf, TranslatePipe],
+    imports: [TranslatePipe],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true
 })
 
