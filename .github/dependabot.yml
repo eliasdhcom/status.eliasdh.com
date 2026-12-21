@@ -8,8 +8,7 @@ updates:
   - package-ecosystem: npm
     directories: ["/App/Frontend", "/App/Monitor"]
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
     open-pull-requests-limit: 5
     ignore:
       - dependency-name: "@angular/*"
@@ -24,8 +23,7 @@ updates:
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
     groups:
       actions:
         patterns: ["*"]
