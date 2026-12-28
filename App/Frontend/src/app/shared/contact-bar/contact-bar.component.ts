@@ -102,15 +102,15 @@ export class ContactBarComponent implements OnInit, OnDestroy {
     toggleServices(event: Event): void {
         event.stopPropagation();
         this.clearHoverTimer();
-        if (this.servicesOpen && !this.canHover) {
+        if (this.servicesOpen && !this.canHover(event)) {
             this.servicesOpen = false;
             return;
         }
         this.openServices();
     }
 
-    hoverServices(inside: boolean): void {
-        if (!this.canHover) return;
+    hoverServices(inside: boolean, event: PointerEvent): void {
+        if (!this.canHover(event)) return;
         this.clearHoverTimer();
         this.hoverTimer = setTimeout(() => {
             this.hoverTimer = null;
@@ -126,8 +126,11 @@ export class ContactBarComponent implements OnInit, OnDestroy {
         this.servicesOpen = true;
     }
 
-    private get canHover(): boolean {
-        return isPlatformBrowser(this.platformId) && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    private canHover(event: Event): boolean {
+        if (!isPlatformBrowser(this.platformId)) return false;
+        const type = (event as PointerEvent).pointerType;
+        if (type) return type !== 'touch';
+        return window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches;
     }
 
     private clearHoverTimer(): void {

@@ -95,6 +95,7 @@
 .footer-social a[data-social="github"] { --social: var(--github-color); }
 .footer-social a[data-social="linkedin"] { --social: var(--linkedin-color); }
 .footer-social a[data-social="google"] { --social: var(--google-color); }
+.footer-social a[data-social="youtube"] { --social: var(--youtube-color); }
 .footer-social a[data-social="facebook"] { --social: var(--facebook-color); }
 .footer-social a[data-social="whatsapp"] { --social: var(--whatsapp-color); }
 
