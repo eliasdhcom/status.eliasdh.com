@@ -36,7 +36,6 @@
     "DEGRADED": "Certains systèmes rencontrent des problèmes",
     "OUTAGE": "Un ou plusieurs services sont en panne",
     "SERVICES_OPERATIONAL": "services opérationnels",
-    "NODES_HEALTHY": "nœuds sains",
     "UPDATED": "Dernière vérification",
     "NO_DATA": "En attente de la première vérification...",
     "ERROR": "Le statut n'a pas pu être chargé. Veuillez réessayer plus tard.",

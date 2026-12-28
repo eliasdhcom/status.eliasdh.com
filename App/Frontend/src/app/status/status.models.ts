@@ -14,11 +14,6 @@ export interface DayBucket {
     down: number;
 }
 
-export interface ServiceMetrics {
-    nodesReady?: number;
-    nodesTotal?: number;
-}
-
 export interface ServiceReport {
     id: string;
     name: string;
@@ -28,7 +23,6 @@ export interface ServiceReport {
     checkedAt: string;
     uptime: { days30: number | null; days90: number | null };
     days: DayBucket[];
-    metrics?: ServiceMetrics;
 }
 
 export interface IncidentReport {

@@ -11,7 +11,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { emptyHistory, loadHistory, saveHistory, applyResult, prune, dayKey, lastDays, uptimePercent } = require('../src/history');
 
-const result = (status, checkedAt, id = 'site') => ({ id, status, checkedAt, responseTimeMs: 100, metrics: {} });
+const result = (status, checkedAt, id = 'site') => ({ id, status, checkedAt, responseTimeMs: 100 });
 
 test('dayKey uses the Brussels calendar day', () => {
     assert.equal(dayKey(new Date('2026-11-05T23:30:00Z')), '2026-11-06');

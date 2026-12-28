@@ -31,7 +31,7 @@ function buildReport(config, history, results, now = new Date()) {
         .map(service => {
             const result = resultById.get(service.id);
             const days = history.services[service.id]?.days ?? {};
-            const entry = {
+            return {
                 id: service.id,
                 name: service.name,
                 group: service.group,
@@ -44,8 +44,6 @@ function buildReport(config, history, results, now = new Date()) {
                 },
                 days: barDays.map(date => ({ date, ...(days[date] ?? { up: 0, degraded: 0, down: 0 }) }))
             };
-            if (Object.keys(result.metrics ?? {}).length > 0) entry.metrics = result.metrics;
-            return entry;
         });
 
     const includedIds = new Set(services.map(service => service.id));

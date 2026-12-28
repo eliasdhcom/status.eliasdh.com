@@ -69,13 +69,8 @@
     <span class="service-row-uptime">{{ uptime }} {{ 'STATUS.UPTIME' | translate }}</span>
     <span>{{ 'STATUS.TODAY' | translate }}</span>
 </div>
-@if (service.responseTimeMs !== null || hasNodes) {
+@if (service.responseTimeMs !== null) {
     <p class="service-row-meta">
-        @if (service.responseTimeMs !== null) {
-            <span>{{ 'STATUS.RESPONSE_TIME' | translate }}: {{ service.responseTimeMs }} ms</span>
-        }
-        @if (hasNodes) {
-            <span>{{ service.metrics?.nodesReady }} / {{ service.metrics?.nodesTotal }} {{ 'STATUS.NODES_HEALTHY' | translate }}</span>
-        }
+        <span>{{ 'STATUS.RESPONSE_TIME' | translate }}: {{ service.responseTimeMs }} ms</span>
     </p>
 }

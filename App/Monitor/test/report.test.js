@@ -15,11 +15,11 @@ const config = normalizeConfig({
     groups: [{ id: 'websites', name: 'Websites' }, { id: 'unused', name: 'Unused' }],
     services: [
         { id: 'a', name: 'A', group: 'websites', url: 'https://a.example' },
-        { id: 'b', name: 'B', group: 'websites', url: 'https://b.example', metrics: { nodesReady: 'x' } }
+        { id: 'b', name: 'B', group: 'websites', url: 'https://b.example' }
     ]
 });
 const now = new Date('2026-11-05T10:00:00Z');
-const ok = (id, extra = {}) => ({ id, status: 'operational', responseTimeMs: 120, checkedAt: now.toISOString(), metrics: {}, ...extra });
+const ok = (id, extra = {}) => ({ id, status: 'operational', responseTimeMs: 120, checkedAt: now.toISOString(), ...extra });
 
 test('the shipped services.json is valid', () => {
     const shipped = loadConfig(path.join(__dirname, '..', 'services.json'));
@@ -35,7 +35,7 @@ test('overall status is the worst service status', () => {
 
 test('the report lists every service with a full 90 day bar and rounded uptime', () => {
     const history = emptyHistory();
-    const results = [ok('a'), ok('b', { metrics: { nodesReady: 3 } })];
+    const results = [ok('a'), ok('b')];
     results.forEach(result => applyResult(history, result));
 
     const report = buildReport(config, history, results, now);
@@ -48,8 +48,6 @@ test('the report lists every service with a full 90 day bar and rounded uptime',
     assert.deepEqual(report.services[0].days.at(-1), { date: '2026-11-05', up: 1, degraded: 0, down: 0 });
     assert.deepEqual(report.services[0].days[0], { date: '2026-08-08', up: 0, degraded: 0, down: 0 });
     assert.equal(report.services[0].uptime.days90, 100);
-    assert.deepEqual(report.services[1].metrics, { nodesReady: 3 });
-    assert.equal('metrics' in report.services[0], false);
 });
 
 test('unused groups and skipped services are left out', () => {

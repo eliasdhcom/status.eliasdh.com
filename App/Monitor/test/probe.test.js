@@ -76,17 +76,15 @@ test('expectBody must be present in the response', async () => {
     assert.equal((await probe(service, { ...base, fetch: sequence(response(200, '<title>Parked</title>')).fetch })).status, 'outage');
 });
 
-test('failing JSON checks make the service degraded and metrics are extracted', async () => {
+test('failing JSON checks make the service degraded', async () => {
     const service = {
         ...site,
         retries: 0,
-        jsonChecks: [{ path: 'data.healthy', equals: true }],
-        metrics: { nodesReady: 'data.nodesReady', nodesTotal: 'data.nodesTotal', ignored: 'data.text' }
+        jsonChecks: [{ path: 'data.healthy', equals: true }]
     };
-    const body = JSON.stringify({ data: { healthy: false, nodesReady: 2, nodesTotal: 3, text: 'x' } });
+    const body = JSON.stringify({ data: { healthy: false } });
     const result = await probe(service, { ...base, fetch: sequence(response(200, body)).fetch });
     assert.equal(result.status, 'degraded');
-    assert.deepEqual(result.metrics, { nodesReady: 2, nodesTotal: 3 });
 });
 
 test('invalid JSON is an outage when JSON is required', async () => {

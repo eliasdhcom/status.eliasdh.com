@@ -35,16 +35,6 @@ function getPath(object, path) {
     return path.split('.').reduce((value, key) => (value !== null && typeof value === 'object' ? value[key] : undefined), object);
 }
 
-function extractMetrics(json, metrics = {}) {
-    const result = {};
-    for (const [name, path] of Object.entries(metrics)) {
-        const value = getPath(json, path);
-        if (typeof value === 'number' && Number.isFinite(value)) result[name] = value;
-        else if (typeof value === 'boolean') result[name] = value;
-    }
-    return result;
-}
-
 const GREETING_BYTES = 512;
 
 function readGreeting(target, timeoutMs, connect) {
@@ -76,7 +66,7 @@ async function attemptTls(service, ctx) {
         const reason = result.reason?.name === 'TimeoutError' ? 'timeout' : (result.reason?.code ?? result.reason?.message ?? 'connection failed');
         return { outcome: 'fail', reason: `target ${index + 1}: ${reason}`, responseTimeMs: null };
     }
-    return { outcome: 'ok', responseTimeMs, metrics: {} };
+    return { outcome: 'ok', responseTimeMs };
 }
 
 async function attempt(service, headers, ctx) {
@@ -101,7 +91,7 @@ async function attempt(service, headers, ctx) {
         }
 
         let json = null;
-        if (service.jsonChecks?.length || service.metrics) {
+        if (service.jsonChecks?.length) {
             try {
                 json = JSON.parse(text);
             } catch {
@@ -109,11 +99,10 @@ async function attempt(service, headers, ctx) {
             }
         }
 
-        const metrics = extractMetrics(json, service.metrics);
         const failedCheck = (service.jsonChecks ?? []).find(check => getPath(json, check.path) !== check.equals);
-        if (failedCheck) return { outcome: 'degraded', reason: `check "${failedCheck.path}" failed`, responseTimeMs, metrics };
+        if (failedCheck) return { outcome: 'degraded', reason: `check "${failedCheck.path}" failed`, responseTimeMs };
 
-        return { outcome: 'ok', responseTimeMs, metrics };
+        return { outcome: 'ok', responseTimeMs };
     } catch (error) {
         const reason = error?.name === 'TimeoutError' ? 'timeout' : (error?.cause?.code ?? error?.name ?? 'request failed');
         return { outcome: 'fail', reason, responseTimeMs: null };
@@ -151,7 +140,6 @@ async function probe(service, options = {}) {
         status,
         responseTimeMs: result.responseTimeMs,
         checkedAt: ctx.now().toISOString(),
-        metrics: result.metrics ?? {},
         reason: result.reason ?? (status === STATUS.DEGRADED ? 'slow response' : undefined)
     };
 }

@@ -52,10 +52,6 @@ export class ServiceRowComponent implements OnInit {
         return this.translate.instant('STATUS.UPTIME_ARIA', { days: WIDE_DAYS, uptime: this.uptime });
     }
 
-    get hasNodes(): boolean {
-        return this.service.metrics?.nodesReady !== undefined && this.service.metrics?.nodesTotal !== undefined;
-    }
-
     level(day: DayBucket): DayLevel {
         return dayLevel(day);
     }

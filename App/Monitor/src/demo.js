@@ -51,8 +51,7 @@ function buildDemoResults(config, now = new Date()) {
         id: service.id,
         status: STATUS.OPERATIONAL,
         responseTimeMs: 140 + index * 63,
-        checkedAt: now.toISOString(),
-        metrics: service.metrics ? { nodesReady: 3, nodesTotal: 3 } : {}
+        checkedAt: now.toISOString()
     }));
 }
 

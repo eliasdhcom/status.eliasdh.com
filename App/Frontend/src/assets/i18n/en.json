@@ -36,7 +36,6 @@
     "DEGRADED": "Some systems are experiencing issues",
     "OUTAGE": "One or more services are down",
     "SERVICES_OPERATIONAL": "services operational",
-    "NODES_HEALTHY": "healthy nodes",
     "UPDATED": "Last checked",
     "NO_DATA": "Waiting for the first status check...",
     "ERROR": "The status could not be loaded. Please try again later.",

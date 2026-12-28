@@ -36,7 +36,6 @@
     "DEGRADED": "Sommige systemen ondervinden problemen",
     "OUTAGE": "Er is een storing bij een of meer diensten",
     "SERVICES_OPERATIONAL": "diensten operationeel",
-    "NODES_HEALTHY": "gezonde nodes",
     "UPDATED": "Laatst gecontroleerd",
     "NO_DATA": "Wachten op de eerste statuscontrole...",
     "ERROR": "De status kon niet worden geladen. Probeer het later opnieuw.",

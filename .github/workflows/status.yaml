@@ -46,6 +46,9 @@ jobs:
           fi
       - name: Check websites and webservices
         run: node App/Monitor/src/monitor.js --history history.json --out status.json
+      - name: Draw the cards for the GitHub profile
+        continue-on-error: true
+        run: node App/Monitor/src/cards.js --report status.json --out cards
       - name: Publish history to the status-data branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -63,7 +66,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: status-report
-          path: status.json
+          path: |
+            status.json
+            cards
           retention-days: 1
 
   deploy:
@@ -107,6 +112,10 @@ jobs:
         run: |
           mkdir -p App/Frontend/dist/data
           cp report/status.json App/Frontend/dist/data/status.json
+          if [ -d report/cards ]; then
+            mkdir -p App/Frontend/dist/cards
+            cp report/cards/*.svg App/Frontend/dist/cards/
+          fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
       - name: Upload site
