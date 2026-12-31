@@ -27,7 +27,9 @@
   },
   "CONTACTBAR": {
     "CALL": "Bel ons",
-    "EMAIL": "E-mail ons"
+    "EMAIL": "E-mail ons",
+    "MENU": "Menu",
+    "LANGUAGE": "Taal kiezen"
   },
   "STATUS": {
     "TITLE": "Status",

@@ -11,9 +11,8 @@
     gap: 16px;
     padding: 32px;
     background-color: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-md);
 }
 
 .error-box-container svg {

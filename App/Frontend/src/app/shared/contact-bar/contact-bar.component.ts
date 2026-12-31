@@ -24,6 +24,7 @@ import { ServiceDiagramComponent } from '../service-diagram/service-diagram.comp
 export class ContactBarComponent implements OnInit, OnDestroy {
     dropdownOpen: boolean = false;
     servicesOpen: boolean = false;
+    menuOpen: boolean = false;
     activeService: ServiceSlug = 'web';
     readonly serviceGroups = SERVICE_GROUPS;
     currentLanguage: Language = 'nl';
@@ -32,6 +33,7 @@ export class ContactBarComponent implements OnInit, OnDestroy {
     private idleTimer: ReturnType<typeof setTimeout> | null = null;
     private hoverTimer: ReturnType<typeof setTimeout> | null = null;
     private readonly idleDelay = 2500;
+    private readonly pageTop = 80;
     private lastMouseMoveHandled = 0;
     private readonly mouseMoveThrottle = 150;
 
@@ -42,6 +44,7 @@ export class ContactBarComponent implements OnInit, OnDestroy {
     private readonly platformId = inject(PLATFORM_ID);
 
     @ViewChild('servicesButton') private servicesButton?: ElementRef<HTMLButtonElement>;
+    @ViewChild('menuButton') private menuButton?: ElementRef<HTMLButtonElement>;
 
     constructor(private languageService: LanguageService, private elementRef: ElementRef) { }
 
@@ -60,7 +63,8 @@ export class ContactBarComponent implements OnInit, OnDestroy {
         this.visible = true;
         if (this.idleTimer) clearTimeout(this.idleTimer);
         this.idleTimer = setTimeout(() => {
-            if (!this.dropdownOpen && !this.servicesOpen) this.visible = false;
+            const inUse = this.dropdownOpen || this.servicesOpen || this.menuOpen;
+            if (!inUse && window.scrollY > this.pageTop) this.visible = false;
         }, this.idleDelay);
     }
 
@@ -80,8 +84,20 @@ export class ContactBarComponent implements OnInit, OnDestroy {
         this.resetIdleTimer();
     }
 
+    get languageName(): string {
+        return LANGUAGE_NAMES[this.currentLanguage];
+    }
+
+    toggleMenu(event: Event): void {
+        event.stopPropagation();
+        this.menuOpen = !this.menuOpen;
+        this.dropdownOpen = false;
+        this.servicesOpen = false;
+    }
+
     changeLanguage(languageCode: Language) {
         this.dropdownOpen = false;
+        this.menuOpen = false;
         this.languageService.switchTo(languageCode);
     }
 
@@ -127,7 +143,7 @@ export class ContactBarComponent implements OnInit, OnDestroy {
     }
 
     private canHover(event: Event): boolean {
-        if (!isPlatformBrowser(this.platformId)) return false;
+        if (!isPlatformBrowser(this.platformId) || window.matchMedia('(max-width: 1200px)').matches) return false;
         const type = (event as PointerEvent).pointerType;
         if (type) return type !== 'touch';
         return window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches;
@@ -141,22 +157,28 @@ export class ContactBarComponent implements OnInit, OnDestroy {
     closeServices(restoreFocus: boolean = false): void {
         this.servicesOpen = false;
         if (restoreFocus) this.servicesButton?.nativeElement.focus();
+        else this.menuOpen = false;
     }
 
     @HostListener('document:keydown.escape')
     onEscape(): void {
         if (this.servicesOpen) this.closeServices(true);
-        this.dropdownOpen = false;
+        else if (this.dropdownOpen) this.dropdownOpen = false;
+        else if (this.menuOpen) {
+            this.menuOpen = false;
+            this.menuButton?.nativeElement.focus();
+        }
     }
 
     @HostListener('document:click', ['$event'])
     onDocumentClick(event: Event): void {
         const clickTarget = event.target as HTMLElement;
         const isClickInsideDropdown = this.elementRef.nativeElement.contains(clickTarget);
-        
+
         if (!isClickInsideDropdown) {
             this.dropdownOpen = false;
             this.servicesOpen = false;
+            this.menuOpen = false;
         }
     }
 }

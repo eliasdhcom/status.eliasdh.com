@@ -32,7 +32,7 @@
     position: relative;
     height: 100%;
     padding: clamp(10px, 3%, 20px);
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     background-color: var(--surface-alt);
     background-image: radial-gradient(var(--sd-dots) 1px, transparent 1.3px);

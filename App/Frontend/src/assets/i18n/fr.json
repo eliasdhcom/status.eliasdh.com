@@ -27,7 +27,9 @@
   },
   "CONTACTBAR": {
     "CALL": "Appelez-nous",
-    "EMAIL": "Envoyez-nous un e-mail"
+    "EMAIL": "Envoyez-nous un e-mail",
+    "MENU": "Menu",
+    "LANGUAGE": "Choisir la langue"
   },
   "STATUS": {
     "TITLE": "Statut",

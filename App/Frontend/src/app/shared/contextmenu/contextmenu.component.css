@@ -6,19 +6,18 @@
 
 :host {
     --cm-surface: #f6f7f9;
-    --cm-border: rgba(128, 128, 128, 0.25);
+    --cm-border: rgba(128, 128, 128, 0.18);
     --cm-text: #0c0e11;
     --cm-link: #4f94f0;
-    --cm-tint: rgba(79, 148, 240, 0.12);
+    --cm-hover: rgba(128, 128, 128, 0.08);
     --cm-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
 }
 
 :host-context([data-theme='dark']) {
     --cm-surface: #060709;
     --cm-text: #edeff2;
-    --cm-link: #86b6ff;
-    --cm-tint: rgba(15, 84, 174, 0.18);
-    --cm-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --cm-link: #7db1fb;
+    --cm-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 .contextmenu-svg {
@@ -38,7 +37,7 @@
     padding: 6px;
     list-style: none;
     border: 1px solid var(--cm-border);
-    border-radius: 16px;
+    border-radius: 12px;
     background-color: var(--cm-surface);
     box-shadow: var(--cm-shadow);
 }
@@ -53,12 +52,12 @@
     display: flex;
     align-items: center;
     padding: 9px 12px;
-    border-radius: 8px;
+    border-radius: 6px;
     font: inherit;
     font-weight: 500;
     transition: background-color 0.15s ease;
 }
 
 .contextmenu-item li:hover {
-    background-color: var(--cm-tint);
+    background-color: var(--cm-hover);
 }

@@ -10,7 +10,7 @@
 }
 
 :host(:not(:first-child)) {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
 }
 
 .service-row-head {
@@ -33,7 +33,7 @@
     width: 22px;
     height: 22px;
     padding: 9px;
-    border-radius: var(--radius);
+    border-radius: var(--radius-md);
     background: var(--tint);
     color: var(--link);
 }
@@ -57,21 +57,21 @@
     flex-shrink: 0;
     align-items: center;
     gap: 8px;
-    padding: 6px 14px;
+    padding: 4px 10px;
+    border: 1px solid transparent;
     border-radius: var(--radius-pill);
-    background: color-mix(in srgb, currentColor 13%, transparent);
-    font-size: 0.875rem;
-    font-weight: 700;
+    font-size: 0.8125rem;
+    font-weight: 600;
     white-space: nowrap;
 }
 
-.service-row-pill.service-operational { color: var(--success); }
-.service-row-pill.service-degraded { color: var(--warning); }
-.service-row-pill.service-outage { color: var(--danger); }
+.service-row-pill.service-operational { border-color: var(--success-line); background: var(--success-soft); color: var(--success); }
+.service-row-pill.service-degraded { border-color: var(--warning-line); background: var(--warning-soft); color: var(--warning); }
+.service-row-pill.service-outage { border-color: var(--danger-line); background: var(--danger-soft); color: var(--danger); }
 
 .service-row-dot {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: currentColor;
 }
@@ -95,10 +95,10 @@
     opacity: 0.8;
 }
 
-.uptime-day.day-ok { background: var(--success); }
-.uptime-day.day-degraded { background: var(--warning); }
-.uptime-day.day-down { background: var(--danger); }
-.uptime-day.day-none { background: var(--border-strong); opacity: 0.45; }
+.uptime-day.day-ok { background: var(--success-solid); }
+.uptime-day.day-degraded { background: var(--warning-solid); }
+.uptime-day.day-down { background: var(--danger-solid); }
+.uptime-day.day-none { background: var(--line-strong); opacity: 0.45; }
 .uptime-day.day-none:hover { opacity: 0.6; }
 
 .service-row-scale {
@@ -121,7 +121,7 @@
     gap: 4px 20px;
     margin: 12px 0 0;
     color: var(--muted);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
     font-size: 0.8125rem;
 }
 
